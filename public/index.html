@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | The Central Shepherds Academy</title>
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login">
+  <main class="login-box">
+    <img class="crest" src="images/logo.jpg" alt="School crest">
+    <h1>THE CENTRAL SHEPHERDS ACADEMY</h1>
+    <p class="motto">Guided by wisdom, growing in purpose</p>
+    <h2>Welcome!</h2>
+    <p>School Portal Sign In</p>
+    <form id="loginForm">
+      <label>ID <input id="studentId" placeholder="Your ID, or your linked email" autocomplete="username" required></label>
+      <label>Password <input type="password" id="password" required></label>
+      <button>Sign in</button>
+    </form>
+    <p id="msg" role="alert"></p>
+    <p><a href="#" id="forgot">Forgot your password?</a></p>
+    <p class="copy">&copy; The Central Shepherds Academy. All rights reserved.</p>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

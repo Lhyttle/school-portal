@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher | The Central Shepherds Academy</title>
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand"><img src="images/logo.jpg" alt="School crest"><span>The Central Shepherds Academy</span></div>
+    <div class="menu"><a href="#attendForm">✅ Attendance</a><a href="#scoreForm">📝 Enter scores</a></div>
+    <div class="foot"><a href="account.html" id="acct">⚙ My account</a><a href="#" id="logout">⎋ Logout</a></div>
+  </aside>
+  <div class="content">
+    <div class="topbar"><button id="menuBtn" aria-label="Open menu">☰</button>
+      <div><h1 id="title">Loading...</h1><p>Teacher Portal</p></div><span class="chip" id="today"></span></div>
+    <p id="msg" role="status"></p>
+    <div class="card"><label>Class <select id="classPick"></select></label></div>
+    <form class="card" id="attendForm"><h2>Attendance</h2>
+      <label>Date <input type="date" id="date" required></label><div id="roll"></div><button>Save attendance</button></form>
+    <form class="card" id="scoreForm"><h2>Enter a score</h2><div class="grid">
+      <label>Student <select id="student" required></select></label>
+      <label>Assessment <input id="term" list="assessments" placeholder="Choose test or exam" required></label>
+          <datalist id="assessments"><option value="Term 1 - Class Test"></option><option value="Term 1 - Exam"></option><option value="Term 2 - Class Test"></option><option value="Term 2 - Exam"></option><option value="Term 3 - Class Test"></option><option value="Term 3 - Exam"></option></datalist>
+      <label>Subject <input id="subject" required></label>
+      <label>Score <input id="score" type="number" min="0" max="100" required></label>
+    </div><button>Save score</button></form>
+  </div>
+</div>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/teacher.js"></script>
+</body>
+</html>

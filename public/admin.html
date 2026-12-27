@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | The Central Shepherds Academy</title>
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app">
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand"><img src="images/logo.jpg" alt="School crest"><span>The Central Shepherds Academy</span></div>
+    <div class="menu">
+        <button data-tab="dashboard" class="active">🏠 Dashboard</button>
+        <button data-tab="students">🎓 Students</button>
+        <button data-tab="teachers">👩‍🏫 Teachers</button>
+        <button data-tab="classes">🏫 Classes</button>
+        <button data-tab="attendance">✅ Attendance</button>
+        <button data-tab="payments">💳 Fees</button>
+        <button data-tab="results">📝 Results</button>
+        <button data-tab="report">📊 Reports</button>
+        <button data-tab="notices">📢 Notices</button>
+    </div>
+    <div class="foot">
+      <a href="account.html" id="acct">⚙ Settings</a>
+      <a href="#" id="logout">⎋ Logout</a>
+    </div>
+  </aside>
+  <div class="content">
+    <div class="topbar">
+      <button id="menuBtn" aria-label="Open menu">☰</button>
+      <div><h1>Welcome, Admin 👋</h1><p>School Management System - The Central Shepherds Academy</p></div>
+      <span class="chip" id="today"></span><span class="chip">Administrator</span>
+    </div>
+    <p id="msg" role="status"></p>
+
+    <section id="dashboard">
+      <div class="tiles">
+        <div class="tile t1"><b id="sStudents">0</b><span>Total Students</span></div>
+        <div class="tile t2"><b id="sTeachers">0</b><span>Total Teachers</span></div>
+        <div class="tile t3"><b id="sClasses">0</b><span>Total Classes</span></div>
+        <div class="tile t4"><b id="sAttendance">-</b><span>Attendance Rate</span></div>
+      </div>
+      <div class="two">
+        <div class="card"><h2>Students in each class</h2><div class="bars" id="classBars"></div></div>
+        <div class="card"><h2>Quick Actions</h2><div class="quick">
+          <button data-go="students">🎓<br>Add Student</button><button data-go="teachers">👩‍🏫<br>Add Teacher</button>
+          <button data-go="attendance">✅<br>Attendance</button><button data-go="payments">💳<br>Record Fees</button>
+          <button data-go="results">📝<br>Enter Results</button><button data-go="report">📊<br>Fee Report</button></div></div>
+      </div>
+      <div class="card"><h2>Recent Activities</h2><div id="activity"></div></div>
+    </section>
+
+    <section id="students" hidden><div class="split">
+      <div class="card"><div class="toolbar"><h2>Students Management</h2>
+        <input id="search" placeholder="Search by name, ID or class" aria-label="Search students">
+        <select id="classFilter" aria-label="Filter by class"><option value="">All classes</option></select></div>
+        <div id="studentList"></div></div>
+      <form class="card" id="studentForm"><h2>Add New Student</h2>
+        <div class="grid">
+          <label>Student number <input name="number" pattern="[A-Za-z0-9]+" required></label>
+          <label>Password (new student only) <input name="password" type="password" autocomplete="new-password"></label>
+          <label>Full name <input name="name" required></label>
+          <label>Class <input name="className" list="classList" required></label>
+          <label>Guardian <input name="guardian" required></label>
+          <label>Phone <input name="phone" required></label>
+          <label>Tuition <input name="tuition" type="number" min="0" step="0.01" value="0"></label>
+          <label>Feeding <input name="feeding" type="number" min="0" step="0.01" value="0"></label>
+          <label>Uniform <input name="ict" type="number" min="0" step="0.01" value="0"></label>
+                  </div>
+        <label>Passport picture <input id="photo" type="file" accept="image/*"></label>
+        <button>Save student</button> <button type="reset">Clear</button>
+      </form>
+    </div></section>
+
+    <section id="teachers" hidden><div class="split">
+      <div class="card"><div class="toolbar"><h2>Teachers Management</h2></div><div id="teacherList"></div></div>
+      <form class="card" id="teacherForm"><h2>Add New Teacher</h2><p>To change an existing teacher's classes, enter the same ID and leave the password empty.</p><div class="grid">
+        <label>Teacher ID (starts with TCH) <input name="number" pattern="[Tt][Cc][Hh][A-Za-z0-9]+" required></label>
+        <label>Password <input name="password" type="password" autocomplete="new-password"></label>
+        <label>Full name <input name="name" required></label>
+        <label>Classes, separated by commas <input name="classes" placeholder="Basic 3, Basic 4, JHS 1" required></label>
+      </div><button>Save teacher</button></form>
+    </div></section>
+
+    <section id="attendance" hidden>
+      <div class="card"><h2>Attendance</h2>
+        <div class="grid"><label>Class<select id="attClass"></select></label><label>Date<input type="date" id="attDate"></label></div>
+        <p class="meta" id="attSummary"></p><div id="attList"></div></div>
+    </section>
+    <section id="payments" hidden>
+      <form class="card" id="paymentForm"><h2>Record a fee payment</h2>
+        <div class="grid">
+          <label>Student <select name="student" required></select></label>
+          <label>Amount (GH₵) <input name="amount" type="number" min="0.01" step="0.01" required></label>
+          <label>Date <input name="date" type="date" required></label>
+          <label>Paid by <select name="method"><option>Cash</option><option>Mobile money</option><option>Bank</option></select></label>
+        </div>
+        <button>Save payment</button>
+      </form>
+      <div class="card"><h2>This student's payments</h2><div id="paymentList"></div></div>
+    </section>
+    <section id="results" hidden>
+      <form class="card" id="resultForm"><h2>Enter a result</h2>
+        <div class="grid">
+          <label>Student <select name="student" required></select></label>
+          <label>Assessment <input name="term" list="assessments" placeholder="Choose test or exam" required></label>
+          <datalist id="assessments"><option value="Term 1 - Class Test"></option><option value="Term 1 - Exam"></option><option value="Term 2 - Class Test"></option><option value="Term 2 - Exam"></option><option value="Term 3 - Class Test"></option><option value="Term 3 - Exam"></option></datalist>
+          <label>Subject <input name="subject" required></label>
+          <label>Score <input name="score" type="number" min="0" max="100" required></label>
+        </div>
+        <button>Save result</button>
+      </form>
+      <div class="card"><h2>This student's results</h2><div id="resultList"></div></div>
+    </section>
+    <section id="classes" hidden>
+      <div class="card"><label>Class <input id="className" list="classList" placeholder="JHS 2"></label></div>
+      <form class="card" id="subjectForm"><h2>Add a subject</h2>
+        <div class="grid">
+          <label>Subject <input name="subject" required></label>
+          <label>Teacher <input name="teacher" required></label>
+        </div>
+        <button>Save subject</button>
+      </form>
+      <form class="card" id="lessonForm"><h2>Add a lesson to the timetable</h2>
+        <div class="grid">
+          <label>Day <select name="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></label>
+          <label>Time <input name="time" type="time" required></label>
+          <label>Subject <input name="subject" required></label>
+        </div>
+        <button>Save lesson</button>
+      </form>
+      <div class="card"><h2>Subjects</h2><div id="subjectList"></div><h2>Timetable</h2><div id="lessonList"></div></div>
+    </section>
+    <section id="report" hidden><div class="card"><h2>Fee report</h2><div id="feeReport"></div></div></section>
+    <section id="notices" hidden>
+      <form class="card" id="noticeForm"><h2>Post a notice or activity</h2>
+        <label>Title <input name="title" required></label>
+        <label>Date <input name="date" type="date" required></label>
+        <label>Details <textarea name="details" rows="3" required></textarea></label>
+        <button>Post</button>
+      </form>
+      <div class="card"><h2>Posted</h2><div id="noticeList"></div></div>
+    </section>
+    <datalist id="classList"></datalist>
+  </div>
+</div>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

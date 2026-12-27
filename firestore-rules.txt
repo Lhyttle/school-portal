@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['admin@shepherds.example', 'effuatejulius100@gmail.com'];
+    }
+    // A profile is created when someone links their own email, so the account keeps working after the email changes
+    function profile() { return get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data; }
+    function hasProfile(role) {
+      return request.auth != null && exists(/databases/$(database)/documents/profiles/$(request.auth.uid)) && profile().role == role;
+    }
+    function owns(id, data) {
+      return request.auth != null && (
+        (request.auth.token.email == id + '@shepherds.example' && data.get('uid', request.auth.uid) == request.auth.uid)
+        || (hasProfile('student') && profile().id == id && data.get('uid', '') == request.auth.uid));
+    }
+    function isStudent() {
+      return hasProfile('student') || (request.auth != null &&
+        owns(request.auth.token.email.split('@')[0],
+          get(/databases/$(database)/documents/students/$(request.auth.token.email.split('@')[0])).data));
+    }
+    function teacherId() {
+      return hasProfile('teacher') ? profile().id : request.auth.token.email.split('@')[0];
+    }
+    function me() {
+      return get(/databases/$(database)/documents/teachers/$(teacherId())).data;
+    }
+    function teaches(data) {
+      return request.auth != null
+        && (hasProfile('teacher') || request.auth.token.email.matches('tch[a-z0-9]+@shepherds[.]example'))
+        && me().uid == request.auth.uid && data.className in me().classes;
+    }
+
+    match /profiles/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['role', 'id'])
+        && request.auth.token.email == request.resource.data.id + '@shepherds.example'
+        && ((request.resource.data.role == 'student'
+              && get(/databases/$(database)/documents/students/$(request.resource.data.id)).data.get('uid', request.auth.uid) == request.auth.uid)
+         || (request.resource.data.role == 'teacher'
+              && get(/databases/$(database)/documents/teachers/$(request.resource.data.id)).data.uid == request.auth.uid));
+      allow delete: if isAdmin();
+    }
+    match /teachers/{id} {
+      allow read: if isAdmin() || (request.auth != null && (request.auth.token.email == id + '@shepherds.example'
+        || (hasProfile('teacher') && profile().id == id)));
+      allow write: if isAdmin();
+    }
+    match /students/{studentId} {
+      allow read: if isAdmin() || owns(studentId, resource.data) || teaches(resource.data);
+      allow update: if teaches(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['results', 'attendance']);
+      allow write: if isAdmin();
+    }
+    match /classes/{classId} {
+      allow read: if isAdmin() || isStudent();
+      allow write: if isAdmin();
+    }
+    match /notices/{noticeId} {
+      allow read: if isAdmin() || isStudent();
+      allow write: if isAdmin();
+    }
+  }
+}

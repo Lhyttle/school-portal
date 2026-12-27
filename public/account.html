@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account | The Central Shepherds Academy</title>
+  <link rel="icon" href="images/logo.jpg">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header><img class="badge" src="images/logo.jpg" alt="School crest"><strong style="flex:1">MY ACCOUNT</strong><a href="dashboard.html" id="back">Back</a> <a href="#" id="logout">Sign out</a></header>
+  <main class="admin">
+    <p id="who" class="meta"></p>
+    <form id="passwordForm" class="card"><h2>Change my password</h2>
+      <label>Current password <input type="password" id="oldPass" autocomplete="current-password" required></label>
+      <label>New password (8 or more characters) <input type="password" id="newPass" autocomplete="new-password" minlength="8" required></label>
+      <label>Type the new password again <input type="password" id="again" autocomplete="new-password" required></label>
+      <button>Change password</button> <p id="passMsg" role="status"></p>
+    </form>
+    <form id="emailForm" class="card"><h2>Add my email for password recovery</h2>
+      <p class="meta">Link your own email address. We send a confirmation link to it. After you confirm, sign in with that email, and you can use Forgot password if you ever need it.</p>
+      <label>Your email address <input type="email" id="newEmail" autocomplete="email" required></label>
+      <label>Current password <input type="password" id="emailPass" autocomplete="current-password" required></label>
+      <button>Send confirmation link</button> <p id="emailMsg" role="status"></p>
+    </form>
+    <p id="emailDone" class="card" style="display:none"></p>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* Sea blue and white theme for the portal pages. The sign-in page keeps its own green theme in style.css. */
+:root{--sea:#0a73c2;--sea-d:#064b84;--sea-deep:#0b3f73;--bg:#eaf3fb;--card:#fff;--line:#d3e3f1;--text:#13293d;--muted:#5b7186;--red:#d64545}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+h1,h2,h3{margin:0 0 10px;color:var(--sea-deep);line-height:1.25}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid #7cc2f2;outline-offset:2px}
+[hidden]{display:none!important}
+.meta{color:var(--muted);font-size:.9rem}
+
+/* Layout: sidebar and content */
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,#0a63ad 0%,#0b3f73 100%);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 8px 16px;font-weight:700;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:8px}
+.brand img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+.side nav,.side .menu{display:flex;flex-direction:column;gap:4px;width:auto;background:none;box-shadow:none;padding:0}
+.side a,.side .menu button{display:block;text-align:left;width:100%;background:none;border:0;color:#e6f2fc;padding:11px 14px;border-radius:10px;font:600 .95rem "Segoe UI",system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:0}
+.side a:hover,.side .menu button:hover{background:rgba(255,255,255,.14)}
+.side a.active,.side .menu button.active{background:#fff;color:var(--sea-d)}
+.side .foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+.content{min-width:0;padding:0 24px 40px}
+.topbar{display:flex;align-items:center;gap:14px;padding:18px 0;flex-wrap:wrap}
+.topbar>div{flex:1;min-width:180px}
+.topbar h1{margin:0;font-size:1.5rem}
+.topbar p{margin:0;color:var(--muted)}
+.chip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.9rem;font-weight:600;color:var(--sea-deep)}
+#menuBtn{display:none}
+main#view{padding:0;max-width:none}
+.admin{max-width:760px;margin:0 auto;padding:20px}
+
+/* Cards, forms, tables */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 4px 14px rgba(10,99,173,.07)}
+.card h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;align-items:start}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar h2{margin:0;margin-right:auto}
+.toolbar input,.toolbar select{width:auto;min-width:160px;margin:0}
+label{display:block;font-size:.88rem;color:var(--muted)}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:10px;margin:4px 0 12px;font:inherit;color:var(--text);background:#fff;border:1px solid #b7cfe4;border-radius:8px}
+input:focus,select:focus,textarea:focus{border-color:var(--sea);box-shadow:0 0 0 3px rgba(10,115,194,.15);outline:none}
+button{background:var(--sea);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 .95rem "Segoe UI",system-ui,sans-serif;cursor:pointer}
+button:hover{background:var(--sea-d)}
+button.alt,.btn-alt{background:#fff;color:var(--sea-d);border:1px solid var(--line)}
+.btn-edit{background:#e3f1fc;color:var(--sea-d);padding:6px 12px}
+.btn-del{background:#fde8e8;color:var(--red);padding:6px 12px}
+.btn-edit:hover{background:#cfe6f8}.btn-del:hover{background:#f9d2d2}
+.scroll{overflow-x:auto;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e1ecf5;vertical-align:middle}
+th{background:#eaf3fb;color:var(--sea-deep);font-size:.85rem}
+tr:hover td{background:#f5faff}
+.thumb{width:38px;height:38px;border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;background:#cfe6f8;color:var(--sea-d);font-weight:700}
+#msg{position:sticky;top:0;z-index:5;background:#d8ecfb;border-left:5px solid var(--sea);color:var(--sea-deep);padding:10px 14px;border-radius:8px;margin-bottom:14px}
+#msg:empty,#passMsg:empty,#emailMsg:empty{display:none}
+.note{border-left:4px solid var(--line);padding:8px 12px;margin:8px 0;background:#f5faff;border-radius:6px}
+.passport{display:block;width:110px;height:147px;object-fit:cover;border:3px solid var(--sea);border-radius:8px;margin:0 0 12px}
+
+/* Dashboard tiles, chart, quick actions */
+.tiles,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}
+.tile,.stats a{border-radius:14px;color:#fff;padding:16px 18px;text-decoration:none;box-shadow:0 6px 16px rgba(10,60,110,.18)}
+.tile b,.stats b{display:block;font-size:2rem;line-height:1.2;color:#fff}
+.tile span,.stats a{font-size:.95rem}
+.t1,.stats a:nth-child(1){background:linear-gradient(135deg,#1272d3,#2b9af3)}
+.t2,.stats a:nth-child(2){background:linear-gradient(135deg,#169b57,#2bc47a)}
+.t3,.stats a:nth-child(3){background:linear-gradient(135deg,#6d3fcf,#9a6bf0)}
+.t4{background:linear-gradient(135deg,#f08a00,#f7b733)}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.bars{display:grid;gap:8px}
+.barrow{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;font-size:.9rem}
+.bar{background:#e3f1fc;border-radius:99px;height:14px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0a73c2,#46b0f0);border-radius:99px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.quick button{background:#f0f7fd;color:var(--sea-d);border:1px solid var(--line);padding:14px 8px;text-align:center}
+.quick button:hover{background:#dff0fc}
+.act{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e6eff7;font-size:.92rem}.act:last-child{border:0}
+
+/* Top header used on the account page */
+header{display:flex;align-items:center;gap:12px;padding:10px 20px;background:linear-gradient(110deg,#0b3f73,#0a73c2);color:#fff}
+header a{color:#fff;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:20px;text-decoration:none}
+.badge{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+
+@media (max-width:1000px){.split,.two{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .shell{display:block}
+  .side{position:fixed;left:-270px;top:0;width:250px;z-index:20;transition:left .2s;height:100vh}
+  .side.open{left:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  #menuBtn{display:block;padding:8px 14px}
+  .content{padding:0 14px 40px}
+}
+
+/* Printing (report cards and receipts) */
+#print{display:none}
+@media print{
+  body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  body>header,body>.shell{display:none}
+  #print{display:block;padding:24px}
+  .sheet-head{text-align:center;border-bottom:3px solid var(--sea);margin-bottom:16px}
+  .sheet-head img{width:110px;height:auto}
+  .scroll{box-shadow:none}.sign{margin-top:60px}
+}
